@@ -71,3 +71,5 @@ require (
 )
 
 replace github.com/imroc/req/v3 => github.com/beeper/req/v3 v3.0.0-20261112020631-42bebc180e13
+
+replace go.mau.fi/whatsmeow => github.com/lishelun/mautrix-whatsmeow v0.0.0-20261202155347-f9f3b1a41006
