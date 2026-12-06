@@ -4,7 +4,23 @@ const DPR = "1"
 const BrowserName = "Chrome"
 const ChromeVersion = "157"
 const ChromeVersionFull = ChromeVersion + ".0.8103.78"
-const UserAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/" + ChromeVersion + ".0.0.0 Safari/537.36"
+// UserAgent 默认 UA（库原生）。改为 var 以便宿主进程替换成目标指纹；
+// 设计上**只提供这一个改动点**：所有调用点继续引用 useragent.UserAgent，
+// 不需要上游任何文件改动 —— 便于持续拉取上游更新（diff 只有这一处）。
+var UserAgent = DefaultUserAgent
+
+// DefaultUserAgent 库原生 UA（Linux Chrome），作为未设置时的兜底。
+const DefaultUserAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/" + ChromeVersion + ".0.0.0 Safari/537.36"
+
+// SetUserAgent 由宿主进程（Geeksend omni）在创建 client 前调用，
+// 设成目标身份的指纹 UA；空串=恢复默认。
+func SetUserAgent(ua string) {
+	if ua == "" {
+		UserAgent = DefaultUserAgent
+		return
+	}
+	UserAgent = ua
+}
 const SecCHUserAgent = `"Not-A.Brand";v="99", "Google Chrome";v="` + ChromeVersion + `", "Chromium";v="` + ChromeVersion + `"`
 const SecCHFullVersionList = `"Not-A.Brand";v="99.0.0.0", "Google Chrome";v="` + ChromeVersionFull + `", "Chromium";v="` + ChromeVersionFull + `"`
 const OSName = "Linux"
