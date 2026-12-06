@@ -4,6 +4,16 @@ const DPR = "1"
 const BrowserName = "Chrome"
 const ChromeVersion = "157"
 const ChromeVersionFull = ChromeVersion + ".0.8103.78"
+// ==== GEEKSEND PATCH（唯一的本地改动，务必保持这段集中在这里） ====
+//
+// 同步上游的规则（2026-12-06 约定）：
+//  1. 上游若改 UA 字符串 → 只同步到 DefaultUserAgent，本段其余内容不动；
+//  2. 上游若新增引用 UA 的代码 → 自动读到 UserAgent 变量，无需再改；
+//  3. 不要在其它文件里再写 UA 常量/变量，保持「一处可改、其余零冲突」。
+//  4. 默认行为与上游一致：不调 SetUserAgent 时 UserAgent == DefaultUserAgent。
+//
+// ==== END GEEKSEND PATCH ====
+
 // UserAgent 默认 UA（库原生）。改为 var 以便宿主进程替换成目标指纹；
 // 设计上**只提供这一个改动点**：所有调用点继续引用 useragent.UserAgent，
 // 不需要上游任何文件改动 —— 便于持续拉取上游更新（diff 只有这一处）。
